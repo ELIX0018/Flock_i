@@ -62,9 +62,6 @@ class MainWindow:
         
         self.root = tk.Tk()
         self.root.title("文件内容混淆与加密工具")
-        self.root.geometry("950x850")
-        self.root.minsize(800, 600)
-        self.root.resizable(True, True)
         
         self.current_file_path: Optional[str] = None
         self.current_handler = None
@@ -73,28 +70,39 @@ class MainWindow:
         
         self._setup_styles()
         self._setup_ui()
+        
+        self.root.update_idletasks()
+        req_width = self.root.winfo_reqwidth()
+        req_height = self.root.winfo_reqheight()
+        
+        initial_width = min(max(req_width + 50, 750), 900)
+        initial_height = min(max(req_height + 50, 550), 700)
+        
+        self.root.geometry(f"{initial_width}x{initial_height}")
+        self.root.minsize(650, 450)
+        self.root.resizable(True, True)
 
     def _setup_styles(self):
         style = ttk.Style()
         style.theme_use('clam')
         
-        style.configure('Title.TLabel', font=('Microsoft YaHei UI', 14, 'bold'))
-        style.configure('Subtitle.TLabel', font=('Microsoft YaHei UI', 10))
+        style.configure('Title.TLabel', font=('Microsoft YaHei UI', 12, 'bold'))
+        style.configure('Subtitle.TLabel', font=('Microsoft YaHei UI', 9))
         
         style.configure('Action.TButton', 
-                       font=('Microsoft YaHei UI', 12, 'bold'),
-                       padding=15,
+                       font=('Microsoft YaHei UI', 10, 'bold'),
+                       padding=10,
                        background='#4CAF50',
                        foreground='white')
         style.map('Action.TButton',
                  background=[('active', '#45a049'), ('disabled', '#cccccc')],
                  foreground=[('disabled', '#999999')])
         
-        style.configure('Browse.TButton', font=('Microsoft YaHei UI', 9), padding=5)
+        style.configure('Browse.TButton', font=('Microsoft YaHei UI', 9), padding=3)
         style.configure('Tab.TNotebook', tabposition='n')
 
     def _setup_ui(self):
-        main_frame = ttk.Frame(self.root, padding="15")
+        main_frame = ttk.Frame(self.root, padding="10")
         main_frame.pack(fill=tk.BOTH, expand=True)
         
         title_label = ttk.Label(
@@ -102,17 +110,17 @@ class MainWindow:
             text="文件内容混淆与加密工具",
             style='Title.TLabel'
         )
-        title_label.pack(pady=(0, 10))
+        title_label.pack(pady=(0, 5))
         
         self.notebook = ttk.Notebook(main_frame)
-        self.notebook.pack(fill=tk.BOTH, expand=True, pady=(0, 10))
+        self.notebook.pack(fill=tk.BOTH, expand=True, pady=(0, 5))
         
         self._create_encrypt_decrypt_tab()
         self._create_binary_tab()
         self._create_steganography_tab()
         
         progress_frame = ttk.Frame(main_frame)
-        progress_frame.pack(fill=tk.X, pady=(0, 5))
+        progress_frame.pack(fill=tk.X, pady=(0, 3))
         
         self.progress_var = tk.DoubleVar()
         self.progress_bar = ttk.Progressbar(
@@ -121,7 +129,7 @@ class MainWindow:
             maximum=100,
             mode='determinate'
         )
-        self.progress_bar.pack(fill=tk.X, padx=50)
+        self.progress_bar.pack(fill=tk.X, padx=30)
         
         self.status_label = ttk.Label(
             main_frame,
@@ -140,17 +148,17 @@ class MainWindow:
         
         tab_frame = scroll_frame.scrollable_frame
         
-        file_frame = ttk.LabelFrame(tab_frame, text="文件选择", padding="15")
-        file_frame.pack(fill=tk.X, pady=8, padx=10)
+        file_frame = ttk.LabelFrame(tab_frame, text="文件选择", padding="8")
+        file_frame.pack(fill=tk.X, pady=5, padx=8)
         
         file_row = ttk.Frame(file_frame)
         file_row.pack(fill=tk.X)
         
-        ttk.Label(file_row, text="选择文件:").pack(side=tk.LEFT, padx=(0, 12))
+        ttk.Label(file_row, text="选择文件:").pack(side=tk.LEFT, padx=(0, 8))
         
         self.enc_file_path_var = tk.StringVar()
-        self.enc_file_entry = ttk.Entry(file_row, textvariable=self.enc_file_path_var, width=55)
-        self.enc_file_entry.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=(0, 12))
+        self.enc_file_entry = ttk.Entry(file_row, textvariable=self.enc_file_path_var, width=50)
+        self.enc_file_entry.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=(0, 8))
         
         browse_btn = ttk.Button(
             file_row, 
@@ -166,19 +174,19 @@ class MainWindow:
             style='Subtitle.TLabel',
             foreground='gray'
         )
-        self.enc_file_info_label.pack(fill=tk.X, pady=(12, 0))
+        self.enc_file_info_label.pack(fill=tk.X, pady=(5, 0))
         
-        key_frame = ttk.LabelFrame(tab_frame, text="密钥设置", padding="15")
-        key_frame.pack(fill=tk.X, pady=8, padx=10)
+        key_frame = ttk.LabelFrame(tab_frame, text="密钥设置", padding="8")
+        key_frame.pack(fill=tk.X, pady=5, padx=8)
         
         key_row = ttk.Frame(key_frame)
         key_row.pack(fill=tk.X)
         
-        ttk.Label(key_row, text="密钥:").pack(side=tk.LEFT, padx=(0, 12))
+        ttk.Label(key_row, text="密钥:").pack(side=tk.LEFT, padx=(0, 8))
         
         self.enc_key_var = tk.StringVar()
-        self.enc_key_entry = ttk.Entry(key_row, textvariable=self.enc_key_var, show='*', width=45)
-        self.enc_key_entry.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=(0, 12))
+        self.enc_key_entry = ttk.Entry(key_row, textvariable=self.enc_key_var, show='*', width=40)
+        self.enc_key_entry.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=(0, 8))
         
         self.enc_show_key_var = tk.BooleanVar(value=False)
         show_key_check = ttk.Checkbutton(
@@ -190,21 +198,21 @@ class MainWindow:
         show_key_check.pack(side=tk.LEFT)
         
         confirm_key_row = ttk.Frame(key_frame)
-        confirm_key_row.pack(fill=tk.X, pady=(12, 0))
+        confirm_key_row.pack(fill=tk.X, pady=(5, 0))
         
-        ttk.Label(confirm_key_row, text="确认密钥:").pack(side=tk.LEFT, padx=(0, 12))
+        ttk.Label(confirm_key_row, text="确认密钥:").pack(side=tk.LEFT, padx=(0, 8))
         
         self.enc_confirm_key_var = tk.StringVar()
         self.enc_confirm_key_entry = ttk.Entry(
             confirm_key_row, 
             textvariable=self.enc_confirm_key_var, 
             show='*', 
-            width=45
+            width=40
         )
-        self.enc_confirm_key_entry.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=(0, 12))
+        self.enc_confirm_key_entry.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=(0, 8))
         
-        operation_frame = ttk.LabelFrame(tab_frame, text="操作模式", padding="15")
-        operation_frame.pack(fill=tk.X, pady=8, padx=10)
+        operation_frame = ttk.LabelFrame(tab_frame, text="操作模式", padding="8")
+        operation_frame.pack(fill=tk.X, pady=5, padx=8)
         
         self.enc_operation_var = tk.StringVar(value="encrypt")
         
@@ -217,7 +225,7 @@ class MainWindow:
             variable=self.enc_operation_var,
             value="encrypt",
             command=self._update_enc_ui
-        ).pack(side=tk.LEFT, padx=(0, 40))
+        ).pack(side=tk.LEFT, padx=(0, 30))
         
         ttk.Radiobutton(
             operation_row,
@@ -227,17 +235,17 @@ class MainWindow:
             command=self._update_enc_ui
         ).pack(side=tk.LEFT)
         
-        output_frame = ttk.LabelFrame(tab_frame, text="输出设置", padding="15")
-        output_frame.pack(fill=tk.X, pady=8, padx=10)
+        output_frame = ttk.LabelFrame(tab_frame, text="输出设置", padding="8")
+        output_frame.pack(fill=tk.X, pady=5, padx=8)
         
         output_row = ttk.Frame(output_frame)
         output_row.pack(fill=tk.X)
         
-        ttk.Label(output_row, text="输出目录:").pack(side=tk.LEFT, padx=(0, 12))
+        ttk.Label(output_row, text="输出目录:").pack(side=tk.LEFT, padx=(0, 8))
         
         self.enc_output_path_var = tk.StringVar()
-        self.enc_output_entry = ttk.Entry(output_row, textvariable=self.enc_output_path_var, width=55)
-        self.enc_output_entry.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=(0, 12))
+        self.enc_output_entry = ttk.Entry(output_row, textvariable=self.enc_output_path_var, width=50)
+        self.enc_output_entry.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=(0, 8))
         
         output_browse_btn = ttk.Button(
             output_row, 
@@ -248,7 +256,7 @@ class MainWindow:
         output_browse_btn.pack(side=tk.LEFT)
         
         options_row = ttk.Frame(output_frame)
-        options_row.pack(fill=tk.X, pady=(12, 0))
+        options_row.pack(fill=tk.X, pady=(5, 0))
         
         self.enc_overwrite_var = tk.BooleanVar(value=False)
         overwrite_check = ttk.Checkbutton(
@@ -262,17 +270,17 @@ class MainWindow:
             options_row,
             text="开始加密",
             command=self._start_enc_processing,
-            font=('Microsoft YaHei UI', 11, 'bold'),
+            font=('Microsoft YaHei UI', 10, 'bold'),
             bg='#4CAF50',
             fg='white',
             activebackground='#45a049',
             activeforeground='white',
-            padx=30,
-            pady=10,
+            padx=20,
+            pady=6,
             relief=tk.RAISED,
             cursor='hand2'
         )
-        self.enc_process_btn.pack(side=tk.RIGHT, anchor=tk.E, padx=(20, 0))
+        self.enc_process_btn.pack(side=tk.RIGHT, anchor=tk.E, padx=(15, 0))
         
         self._update_enc_ui()
 
@@ -282,17 +290,17 @@ class MainWindow:
         
         tab_frame = scroll_frame.scrollable_frame
         
-        file_frame = ttk.LabelFrame(tab_frame, text="文件选择", padding="15")
-        file_frame.pack(fill=tk.X, pady=8, padx=10)
+        file_frame = ttk.LabelFrame(tab_frame, text="文件选择", padding="8")
+        file_frame.pack(fill=tk.X, pady=5, padx=8)
         
         file_row = ttk.Frame(file_frame)
         file_row.pack(fill=tk.X)
         
-        ttk.Label(file_row, text="选择文件:").pack(side=tk.LEFT, padx=(0, 12))
+        ttk.Label(file_row, text="选择文件:").pack(side=tk.LEFT, padx=(0, 8))
         
         self.bin_file_path_var = tk.StringVar()
-        self.bin_file_entry = ttk.Entry(file_row, textvariable=self.bin_file_path_var, width=55)
-        self.bin_file_entry.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=(0, 12))
+        self.bin_file_entry = ttk.Entry(file_row, textvariable=self.bin_file_path_var, width=50)
+        self.bin_file_entry.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=(0, 8))
         
         browse_btn = ttk.Button(
             file_row, 
@@ -308,10 +316,10 @@ class MainWindow:
             style='Subtitle.TLabel',
             foreground='gray'
         )
-        self.bin_file_info_label.pack(fill=tk.X, pady=(12, 0))
+        self.bin_file_info_label.pack(fill=tk.X, pady=(5, 0))
         
-        operation_frame = ttk.LabelFrame(tab_frame, text="操作模式", padding="15")
-        operation_frame.pack(fill=tk.X, pady=8, padx=10)
+        operation_frame = ttk.LabelFrame(tab_frame, text="操作模式", padding="8")
+        operation_frame.pack(fill=tk.X, pady=5, padx=8)
         
         self.bin_operation_var = tk.StringVar(value="to_binary")
         
@@ -324,7 +332,7 @@ class MainWindow:
             variable=self.bin_operation_var,
             value="to_binary",
             command=self._update_bin_ui
-        ).pack(side=tk.LEFT, padx=(0, 40))
+        ).pack(side=tk.LEFT, padx=(0, 30))
         
         ttk.Radiobutton(
             operation_row,
@@ -339,21 +347,21 @@ class MainWindow:
             text="提示: 二进制转换不需要密钥，转换后的文件以文本形式存储二进制数据（如：01001000 01100101 ...）",
             style='Subtitle.TLabel',
             foreground='blue',
-            wraplength=700
+            wraplength=600
         )
-        info_label.pack(fill=tk.X, pady=(12, 0))
+        info_label.pack(fill=tk.X, pady=(5, 0))
         
-        output_frame = ttk.LabelFrame(tab_frame, text="输出设置", padding="15")
-        output_frame.pack(fill=tk.X, pady=8, padx=10)
+        output_frame = ttk.LabelFrame(tab_frame, text="输出设置", padding="8")
+        output_frame.pack(fill=tk.X, pady=5, padx=8)
         
         output_row = ttk.Frame(output_frame)
         output_row.pack(fill=tk.X)
         
-        ttk.Label(output_row, text="输出目录:").pack(side=tk.LEFT, padx=(0, 12))
+        ttk.Label(output_row, text="输出目录:").pack(side=tk.LEFT, padx=(0, 8))
         
         self.bin_output_path_var = tk.StringVar()
-        self.bin_output_entry = ttk.Entry(output_row, textvariable=self.bin_output_path_var, width=55)
-        self.bin_output_entry.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=(0, 12))
+        self.bin_output_entry = ttk.Entry(output_row, textvariable=self.bin_output_path_var, width=50)
+        self.bin_output_entry.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=(0, 8))
         
         output_browse_btn = ttk.Button(
             output_row, 
@@ -364,7 +372,7 @@ class MainWindow:
         output_browse_btn.pack(side=tk.LEFT)
         
         options_row = ttk.Frame(output_frame)
-        options_row.pack(fill=tk.X, pady=(12, 0))
+        options_row.pack(fill=tk.X, pady=(5, 0))
         
         self.bin_overwrite_var = tk.BooleanVar(value=False)
         overwrite_check = ttk.Checkbutton(
@@ -378,17 +386,17 @@ class MainWindow:
             options_row,
             text="开始转换",
             command=self._start_bin_processing,
-            font=('Microsoft YaHei UI', 11, 'bold'),
+            font=('Microsoft YaHei UI', 10, 'bold'),
             bg='#FF9800',
             fg='white',
             activebackground='#F57C00',
             activeforeground='white',
-            padx=30,
-            pady=10,
+            padx=20,
+            pady=6,
             relief=tk.RAISED,
             cursor='hand2'
         )
-        self.bin_process_btn.pack(side=tk.RIGHT, anchor=tk.E, padx=(20, 0))
+        self.bin_process_btn.pack(side=tk.RIGHT, anchor=tk.E, padx=(15, 0))
         
         self._update_bin_ui()
 
@@ -398,17 +406,17 @@ class MainWindow:
         
         tab_frame = scroll_frame.scrollable_frame
         
-        source_frame = ttk.LabelFrame(tab_frame, text="源文件选择", padding="15")
-        source_frame.pack(fill=tk.X, pady=8, padx=10)
+        source_frame = ttk.LabelFrame(tab_frame, text="源文件选择", padding="8")
+        source_frame.pack(fill=tk.X, pady=5, padx=8)
         
         source_row = ttk.Frame(source_frame)
         source_row.pack(fill=tk.X)
         
-        ttk.Label(source_row, text="待加密文件:").pack(side=tk.LEFT, padx=(0, 12))
+        ttk.Label(source_row, text="待加密文件:").pack(side=tk.LEFT, padx=(0, 8))
         
         self.stego_source_path_var = tk.StringVar()
-        self.stego_source_entry = ttk.Entry(source_row, textvariable=self.stego_source_path_var, width=50)
-        self.stego_source_entry.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=(0, 12))
+        self.stego_source_entry = ttk.Entry(source_row, textvariable=self.stego_source_path_var, width=45)
+        self.stego_source_entry.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=(0, 8))
         
         browse_btn = ttk.Button(
             source_row, 
@@ -424,19 +432,19 @@ class MainWindow:
             style='Subtitle.TLabel',
             foreground='gray'
         )
-        self.stego_source_info_label.pack(fill=tk.X, pady=(12, 0))
+        self.stego_source_info_label.pack(fill=tk.X, pady=(5, 0))
         
-        carrier_frame = ttk.LabelFrame(tab_frame, text="载体图片选择", padding="15")
-        carrier_frame.pack(fill=tk.X, pady=8, padx=10)
+        carrier_frame = ttk.LabelFrame(tab_frame, text="载体图片选择", padding="8")
+        carrier_frame.pack(fill=tk.X, pady=5, padx=8)
         
         carrier_row = ttk.Frame(carrier_frame)
         carrier_row.pack(fill=tk.X)
         
-        ttk.Label(carrier_row, text="载体图片:").pack(side=tk.LEFT, padx=(0, 12))
+        ttk.Label(carrier_row, text="载体图片:").pack(side=tk.LEFT, padx=(0, 8))
         
         self.stego_carrier_path_var = tk.StringVar()
-        self.stego_carrier_entry = ttk.Entry(carrier_row, textvariable=self.stego_carrier_path_var, width=50)
-        self.stego_carrier_entry.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=(0, 12))
+        self.stego_carrier_entry = ttk.Entry(carrier_row, textvariable=self.stego_carrier_path_var, width=45)
+        self.stego_carrier_entry.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=(0, 8))
         
         browse_btn = ttk.Button(
             carrier_row, 
@@ -448,23 +456,23 @@ class MainWindow:
         
         self.stego_carrier_info_label = ttk.Label(
             carrier_frame, 
-            text="支持的图片格式: PNG, JPG, JPEG, JPE, JIF, JFIF",
+            text="支持的图片格式: PNG, JPG, JPEG",
             style='Subtitle.TLabel',
             foreground='gray'
         )
-        self.stego_carrier_info_label.pack(fill=tk.X, pady=(12, 0))
+        self.stego_carrier_info_label.pack(fill=tk.X, pady=(5, 0))
         
-        key_frame = ttk.LabelFrame(tab_frame, text="密钥设置", padding="15")
-        key_frame.pack(fill=tk.X, pady=8, padx=10)
+        key_frame = ttk.LabelFrame(tab_frame, text="密钥设置", padding="8")
+        key_frame.pack(fill=tk.X, pady=5, padx=8)
         
         key_row = ttk.Frame(key_frame)
         key_row.pack(fill=tk.X)
         
-        ttk.Label(key_row, text="密钥:").pack(side=tk.LEFT, padx=(0, 12))
+        ttk.Label(key_row, text="密钥:").pack(side=tk.LEFT, padx=(0, 8))
         
         self.stego_key_var = tk.StringVar()
-        self.stego_key_entry = ttk.Entry(key_row, textvariable=self.stego_key_var, show='*', width=45)
-        self.stego_key_entry.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=(0, 12))
+        self.stego_key_entry = ttk.Entry(key_row, textvariable=self.stego_key_var, show='*', width=40)
+        self.stego_key_entry.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=(0, 8))
         
         self.stego_show_key_var = tk.BooleanVar(value=False)
         show_key_check = ttk.Checkbutton(
@@ -476,21 +484,21 @@ class MainWindow:
         show_key_check.pack(side=tk.LEFT)
         
         confirm_key_row = ttk.Frame(key_frame)
-        confirm_key_row.pack(fill=tk.X, pady=(12, 0))
+        confirm_key_row.pack(fill=tk.X, pady=(5, 0))
         
-        ttk.Label(confirm_key_row, text="确认密钥:").pack(side=tk.LEFT, padx=(0, 12))
+        ttk.Label(confirm_key_row, text="确认密钥:").pack(side=tk.LEFT, padx=(0, 8))
         
         self.stego_confirm_key_var = tk.StringVar()
         self.stego_confirm_key_entry = ttk.Entry(
             confirm_key_row, 
             textvariable=self.stego_confirm_key_var, 
             show='*', 
-            width=45
+            width=40
         )
-        self.stego_confirm_key_entry.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=(0, 12))
+        self.stego_confirm_key_entry.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=(0, 8))
         
-        operation_frame = ttk.LabelFrame(tab_frame, text="操作模式", padding="15")
-        operation_frame.pack(fill=tk.X, pady=8, padx=10)
+        operation_frame = ttk.LabelFrame(tab_frame, text="操作模式", padding="8")
+        operation_frame.pack(fill=tk.X, pady=5, padx=8)
         
         self.stego_operation_var = tk.StringVar(value="steganography_encrypt")
         
@@ -503,7 +511,7 @@ class MainWindow:
             variable=self.stego_operation_var,
             value="steganography_encrypt",
             command=self._update_stego_ui
-        ).pack(side=tk.LEFT, padx=(0, 40))
+        ).pack(side=tk.LEFT, padx=(0, 20))
         
         ttk.Radiobutton(
             operation_row,
@@ -515,24 +523,24 @@ class MainWindow:
         
         info_label = ttk.Label(
             operation_frame,
-            text="提示: 伪装加密会将加密后的文件内容隐藏在图片中，生成的图片可以正常打开查看。解密时需要选择包含隐藏数据的图片。",
+            text="提示: 伪装加密会将加密后的文件内容隐藏在图片中，生成的图片可以正常打开查看。",
             style='Subtitle.TLabel',
             foreground='blue',
-            wraplength=700
+            wraplength=600
         )
-        info_label.pack(fill=tk.X, pady=(12, 0))
+        info_label.pack(fill=tk.X, pady=(5, 0))
         
-        output_frame = ttk.LabelFrame(tab_frame, text="输出设置", padding="15")
-        output_frame.pack(fill=tk.X, pady=8, padx=10)
+        output_frame = ttk.LabelFrame(tab_frame, text="输出设置", padding="8")
+        output_frame.pack(fill=tk.X, pady=5, padx=8)
         
         output_row = ttk.Frame(output_frame)
         output_row.pack(fill=tk.X)
         
-        ttk.Label(output_row, text="输出目录:").pack(side=tk.LEFT, padx=(0, 12))
+        ttk.Label(output_row, text="输出目录:").pack(side=tk.LEFT, padx=(0, 8))
         
         self.stego_output_path_var = tk.StringVar()
-        self.stego_output_entry = ttk.Entry(output_row, textvariable=self.stego_output_path_var, width=55)
-        self.stego_output_entry.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=(0, 12))
+        self.stego_output_entry = ttk.Entry(output_row, textvariable=self.stego_output_path_var, width=50)
+        self.stego_output_entry.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=(0, 8))
         
         output_browse_btn = ttk.Button(
             output_row, 
@@ -543,7 +551,7 @@ class MainWindow:
         output_browse_btn.pack(side=tk.LEFT)
         
         options_row = ttk.Frame(output_frame)
-        options_row.pack(fill=tk.X, pady=(12, 0))
+        options_row.pack(fill=tk.X, pady=(5, 0))
         
         self.stego_overwrite_var = tk.BooleanVar(value=False)
         overwrite_check = ttk.Checkbutton(
@@ -557,17 +565,17 @@ class MainWindow:
             options_row,
             text="开始伪装加密",
             command=self._start_stego_processing,
-            font=('Microsoft YaHei UI', 11, 'bold'),
+            font=('Microsoft YaHei UI', 10, 'bold'),
             bg='#9C27B0',
             fg='white',
             activebackground='#7B1FA2',
             activeforeground='white',
-            padx=30,
-            pady=10,
+            padx=20,
+            pady=6,
             relief=tk.RAISED,
             cursor='hand2'
         )
-        self.stego_process_btn.pack(side=tk.RIGHT, anchor=tk.E, padx=(20, 0))
+        self.stego_process_btn.pack(side=tk.RIGHT, anchor=tk.E, padx=(15, 0))
         
         self._update_stego_ui()
 

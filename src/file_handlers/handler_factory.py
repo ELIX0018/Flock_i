@@ -5,6 +5,8 @@ from .json_handler import JsonFileHandler
 from .ini_handler import IniFileHandler
 from .word_handler import WordFileHandler
 from .excel_handler import ExcelFileHandler
+from .binary_handler import BinaryFileHandler
+from .image_handler import ImageFileHandler
 
 
 class FileHandlerFactory:
@@ -19,6 +21,12 @@ class FileHandlerFactory:
         '.doc': WordFileHandler,
         '.xlsx': ExcelFileHandler,
         '.xls': ExcelFileHandler,
+        '.png': ImageFileHandler,
+        '.jpg': ImageFileHandler,
+        '.jpeg': ImageFileHandler,
+        '.jpe': ImageFileHandler,
+        '.jif': ImageFileHandler,
+        '.jfif': ImageFileHandler,
     }
 
     @classmethod
